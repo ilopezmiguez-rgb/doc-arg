@@ -1,0 +1,30 @@
+{
+  "name": "doc-mex",
+  "version": "0.1.0",
+  "description": "Persistent documentation memory for AI coding agents — a mex-style scaffold, router, and drift checkers for docs instead of system architecture.",
+  "type": "module",
+  "bin": {
+    "docmex": "bin/docmex.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.js'"
+  },
+  "keywords": [
+    "documentation",
+    "ai-agents",
+    "memory",
+    "drift-detection",
+    "claude-code",
+    "cursor",
+    "docs-as-code"
+  ],
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "license": "MIT"
+}
