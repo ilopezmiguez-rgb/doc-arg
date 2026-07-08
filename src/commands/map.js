@@ -7,14 +7,14 @@ import { green, yellow, dim } from '../util/term.js';
 export function map(root, args, flags) {
   const [doc, covers] = args;
   if (!doc || !covers) {
-    console.error('usage: docmex map <doc-path> <code-glob>[,glob…] [--audience a] [--notes "…"]');
+    console.error('usage: docarg map <doc-path> <code-glob>[,glob…] [--audience a] [--notes "…"]');
     return 1;
   }
 
   const ctx = buildContext(root);
   const mapFile = path.join(root, ctx.memoryDir, 'coverage', 'MAP.md');
   if (!fs.existsSync(mapFile)) {
-    console.error(`${ctx.memoryDir}/coverage/MAP.md not found — run \`docmex setup\` first.`);
+    console.error(`${ctx.memoryDir}/coverage/MAP.md not found — run \`docarg setup\` first.`);
     return 1;
   }
 

@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const SKIP_DIRS = new Set([
   '.git', 'node_modules', 'dist', 'build', 'out', 'vendor', 'coverage',
-  '.next', '.docmex', '__pycache__', 'target', '.venv', 'venv',
+  '.next', '.docarg', '__pycache__', 'target', '.venv', 'venv',
 ]);
 
 /** Recursively list files and dirs under root as forward-slash relative paths. */

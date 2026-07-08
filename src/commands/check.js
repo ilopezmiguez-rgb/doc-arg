@@ -20,7 +20,7 @@ export function check(root, flags) {
 }
 
 export function printReport(ctx, result, flags = {}) {
-  console.log(bold('docmex check') + dim(`  ·  ${ctx.docFiles.length} docs, ${ctx.memoryFiles.length} memory files`));
+  console.log(bold('docarg check') + dim(`  ·  ${ctx.docFiles.length} docs, ${ctx.memoryFiles.length} memory files`));
   console.log();
 
   const byChecker = new Map(result.ran.map((id) => [id, []]));

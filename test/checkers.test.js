@@ -17,7 +17,7 @@ function write(rel, content) {
 }
 
 before(() => {
-  root = fs.mkdtempSync(path.join(os.tmpdir(), 'docmex-test-'));
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'docarg-test-'));
   const config = { ...DEFAULT_CONFIG, docsGlobs: ['README.md', 'docs/**/*.md'] };
   writeScaffold(root, config);
   installAnchors(root, config.memoryDir);
@@ -119,7 +119,7 @@ test('checkers detect seeded drift', () => {
 });
 
 test('clean scaffold reaches full score once TODOs are resolved', () => {
-  const clean = fs.mkdtempSync(path.join(os.tmpdir(), 'docmex-clean-'));
+  const clean = fs.mkdtempSync(path.join(os.tmpdir(), 'docarg-clean-'));
   try {
     writeScaffold(clean, { ...DEFAULT_CONFIG, docsGlobs: ['README.md'] });
     installAnchors(clean, DEFAULT_CONFIG.memoryDir);

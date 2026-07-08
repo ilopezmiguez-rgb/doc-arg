@@ -10,14 +10,14 @@ import { doctor } from './commands/doctor.js';
 import { map } from './commands/map.js';
 import { bold, dim } from './util/term.js';
 
-const HELP = `${bold('docmex')} — persistent documentation memory for AI coding agents
+const HELP = `${bold('docarg')} — persistent documentation memory for AI coding agents
 
-usage: docmex <command> [options]
+usage: docarg <command> [options]
 
-  setup                 scaffold docmemory/ + .docmex/, anchor agent configs
+  setup                 scaffold docmemory/ + .docarg/, anchor agent configs
   check                 run drift checkers, print a scored report
                           --json  --all  --fail-under <n>
-  sync                  write an agent-ready fix plan to .docmex/SYNC.md
+  sync                  write an agent-ready fix plan to .docarg/SYNC.md
   log "<message>"       append an event
                           --type note|decision|ruling|gap|todo
   timeline              show recent events   (-n <count>, --type <t>)
@@ -26,7 +26,7 @@ usage: docmex <command> [options]
   doctor                scaffold health summary
   help                  this message
 
-Run inside the project you want documented. Config: .docmex/config.json
+Run inside the project you want documented. Config: .docarg/config.json
 `;
 
 function parseArgs(argv) {
@@ -91,7 +91,7 @@ export async function main(argv) {
       return command ? 0 : 1;
     default:
       console.error(`unknown command: ${command}`);
-      console.log(dim('run `docmex help` for usage'));
+      console.log(dim('run `docarg help` for usage'));
       return 1;
   }
 }

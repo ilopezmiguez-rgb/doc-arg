@@ -2,28 +2,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildContext } from '../context.js';
 import { runCheckers } from '../checkers/index.js';
-import { hasScaffold, DOCMEX_DIR } from '../config.js';
+import { hasScaffold, DOCARG_DIR } from '../config.js';
 import { templates, TOOL_CONFIGS, ANCHOR_START } from '../scaffold.js';
 import { eventLogPath } from './log.js';
 import { bold, dim, green, red, yellow } from '../util/term.js';
 
 export function doctor(root) {
-  console.log(bold('docmex doctor'));
+  console.log(bold('docarg doctor'));
   console.log();
 
   const ok = (label, extra = '') => console.log(`  ${green('✓')} ${label} ${dim(extra)}`);
   const bad = (label, extra = '') => console.log(`  ${red('✖')} ${label} ${dim(extra)}`);
 
   if (!hasScaffold(root)) {
-    bad('.docmex/config.json missing', '— run `docmex setup`');
+    bad('.docarg/config.json missing', '— run `docarg setup`');
     return 1;
   }
-  ok('.docmex/config.json');
+  ok('.docarg/config.json');
 
   const ctx = buildContext(root);
 
   for (const rel of Object.keys(templates(ctx.memoryDir))) {
-    fs.existsSync(path.join(root, rel)) ? ok(rel) : bad(rel, '— run `docmex setup --force`');
+    fs.existsSync(path.join(root, rel)) ? ok(rel) : bad(rel, '— run `docarg setup --force`');
   }
 
   const anchored = TOOL_CONFIGS.filter((f) => {
@@ -32,7 +32,7 @@ export function doctor(root) {
   });
   anchored.length
     ? ok(`anchor block in ${anchored.join(', ')}`)
-    : bad('no agent config carries the docmex anchor', '— run `docmex setup --force`');
+    : bad('no agent config carries the docarg anchor', '— run `docarg setup --force`');
 
   let events = 0;
   try {
@@ -46,6 +46,6 @@ export function doctor(root) {
 
   const result = runCheckers(ctx);
   console.log();
-  console.log(`  drift score ${bold(`${result.score}/100`)} ${dim('— details via `docmex check`')}`);
+  console.log(`  drift score ${bold(`${result.score}/100`)} ${dim('— details via `docarg check`')}`);
   return 0;
 }

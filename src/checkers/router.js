@@ -13,7 +13,7 @@ export default {
         checker: 'router',
         severity: 'error',
         file: routerFile,
-        message: 'ROUTER.md is missing — run `docmex setup`',
+        message: 'ROUTER.md is missing — run `docarg setup`',
       }];
     }
 

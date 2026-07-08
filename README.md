@@ -1,4 +1,4 @@
-# doc-mex
+# doc-arg
 
 **Persistent documentation memory for AI coding agents.**
 
@@ -7,7 +7,7 @@ terminology rulings, who each doc is for, which doc covers which code. So every
 session they restyle, re-decide, and quietly let the docs drift away from the
 codebase.
 
-doc-mex gives agents a small, navigable memory about your *documentation* —
+doc-arg gives agents a small, navigable memory about your *documentation* —
 the same idea as [mex](https://github.com/mex-memory/mex) gives them for
 system architecture — plus drift checkers that catch docs going stale before
 your readers do.
@@ -18,7 +18,7 @@ Zero dependencies. Node ≥ 18.
 
 ```bash
 cd your-project
-npx doc-mex setup     # or: npm i -g doc-mex && docmex setup
+npx doc-arg setup     # or: npm i -g doc-arg && docarg setup
 ```
 
 Then hand your agent the prompt that `setup` prints — it populates the memory
@@ -27,14 +27,14 @@ first (via the anchor block in `CLAUDE.md` / `AGENTS.md`) and load only what
 their task needs.
 
 ```bash
-docmex check          # scored drift report (100 down: −10 error, −3 warning, −1 info)
-docmex sync           # writes an agent-ready fix plan to .docmex/SYNC.md
+docarg check          # scored drift report (100 down: −10 error, −3 warning, −1 info)
+docarg sync           # writes an agent-ready fix plan to .docarg/SYNC.md
 ```
 
 ## What setup creates
 
 ```
-.docmex/
+.docarg/
 ├── config.json            docs globs, staleness thresholds, mustDocument globs
 └── events/log.jsonl       append-only editorial event log
 
@@ -66,9 +66,9 @@ populated the memory from your real docs.
 2. **Work** — the agent writes docs that match the recorded voice,
    terminology, and audience instead of re-inventing them.
 3. **GROW** — after meaningful work it updates the map/inventory, captures
-   repeatable tasks as playbooks, and logs rulings (`docmex log --type ruling
+   repeatable tasks as playbooks, and logs rulings (`docarg log --type ruling
    'we spell it "email"'`).
-4. **Verify** — `docmex check` scores the result; `docmex sync` turns the
+4. **Verify** — `docarg check` scores the result; `docarg sync` turns the
    issues into a checklist the agent works through.
 
 ## Checkers
@@ -85,7 +85,7 @@ populated the memory from your real docs.
 | `glossary` | "Avoid" variants from the glossary used in docs | warning |
 | `todo-marker` | TODO/FIXME/TKTK/TBD/lorem ipsum outside code fences | warning |
 | `router` | memory files unreachable from the router | warning |
-| `tool-config` | agent config files missing the docmex anchor | warning |
+| `tool-config` | agent config files missing the docarg anchor | warning |
 
 Score: 100 − 10·errors − 3·warnings − 1·info, floored at 0. `check` exits
 non-zero on any error or when the score is below `failUnder` (config) or
@@ -94,16 +94,16 @@ non-zero on any error or when the score is below `failUnder` (config) or
 ## Commands
 
 ```bash
-docmex setup                     # scaffold; never overwrites, --force fills gaps
-docmex check [--json] [--all] [--fail-under <n>]
-docmex sync                      # fix plan → .docmex/SYNC.md
-docmex log [--type note|decision|ruling|gap|todo] "<message>"
-docmex timeline [-n 20] [--type ruling]
-docmex map <doc> <glob>[,glob…] [--audience a] [--notes "…"]
-docmex doctor                    # scaffold health summary
+docarg setup                     # scaffold; never overwrites, --force fills gaps
+docarg check [--json] [--all] [--fail-under <n>]
+docarg sync                      # fix plan → .docarg/SYNC.md
+docarg log [--type note|decision|ruling|gap|todo] "<message>"
+docarg timeline [-n 20] [--type ruling]
+docarg map <doc> <glob>[,glob…] [--audience a] [--notes "…"]
+docarg doctor                    # scaffold health summary
 ```
 
-## Configuration (`.docmex/config.json`)
+## Configuration (`.docarg/config.json`)
 
 ```jsonc
 {
@@ -119,12 +119,12 @@ docmex doctor                    # scaffold health summary
 ## How it relates to mex
 
 [mex](https://github.com/mex-memory/mex) remembers how the *system* works —
-architecture, stack, patterns, decisions. doc-mex remembers how the system is
+architecture, stack, patterns, decisions. doc-arg remembers how the system is
 *explained* — style, terminology, audiences, and which doc covers which code.
 The scaffold shape (anchor → router → context/playbooks + event log + scored
 drift checkers) is deliberately the same, so the two coexist in one repo
 without stepping on each other (`docmemory/` vs `context/`+`patterns/`,
-`.docmex/` vs `.mex/`).
+`.docarg/` vs `.mex/`).
 
 Not yet ported from mex: `heartbeat`, `watch` (post-commit hook), and the MCP
 server. The `--json` output of `check` is the integration point in the

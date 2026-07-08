@@ -1,10 +1,10 @@
 {
-  "name": "doc-mex",
+  "name": "doc-arg",
   "version": "0.1.0",
   "description": "Persistent documentation memory for AI coding agents — a mex-style scaffold, router, and drift checkers for docs instead of system architecture.",
   "type": "module",
   "bin": {
-    "docmex": "bin/docmex.js"
+    "docarg": "bin/docarg.js"
   },
   "engines": {
     "node": ">=18"

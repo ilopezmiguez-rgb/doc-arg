@@ -8,7 +8,7 @@ export function timeline(root, flags) {
   try {
     raw = fs.readFileSync(eventLogPath(root), 'utf8');
   } catch {
-    console.log('no events yet — record one with `docmex log "<message>"`.');
+    console.log('no events yet — record one with `docarg log "<message>"`.');
     return 0;
   }
 
@@ -31,7 +31,7 @@ export function timeline(root, flags) {
     return 0;
   }
 
-  console.log(bold('docmex timeline') + dim(`  ·  last ${entries.length} event(s)`));
+  console.log(bold('docarg timeline') + dim(`  ·  last ${entries.length} event(s)`));
   for (const e of entries) {
     const when = (e.ts ?? '').replace('T', ' ').slice(0, 16);
     console.log(`  ${dim(when)}  ${cyan((e.type ?? 'note').padEnd(8))}  ${e.message}`);

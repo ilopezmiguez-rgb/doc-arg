@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const DOCMEX_DIR = '.docmex';
+export const DOCARG_DIR = '.docarg';
 
 export const DEFAULT_CONFIG = {
   version: 1,
@@ -10,13 +10,13 @@ export const DEFAULT_CONFIG = {
   // Code globs that must be covered by at least one row in coverage/MAP.md.
   mustDocument: [],
   staleness: { maxDays: 90, maxCodeCommits: 25 },
-  // Exit non-zero from `docmex check` when the score drops below this.
+  // Exit non-zero from `docarg check` when the score drops below this.
   failUnder: 0,
   disabledCheckers: [],
 };
 
 export function configPath(root) {
-  return path.join(root, DOCMEX_DIR, 'config.json');
+  return path.join(root, DOCARG_DIR, 'config.json');
 }
 
 export function loadConfig(root) {

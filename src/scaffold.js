@@ -1,22 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ensureDir } from './util/fsx.js';
-import { DOCMEX_DIR } from './config.js';
+import { DOCARG_DIR } from './config.js';
 
-export const ANCHOR_START = '<!-- docmex:start -->';
-export const ANCHOR_END = '<!-- docmex:end -->';
+export const ANCHOR_START = '<!-- docarg:start -->';
+export const ANCHOR_END = '<!-- docarg:end -->';
 
 export function anchorBlock(memoryDir) {
   return `${ANCHOR_START}
-## Documentation memory (docmex)
+## Documentation memory (docarg)
 
-This project uses docmex for persistent documentation memory.
+This project uses docarg for persistent documentation memory.
 
 - Before writing or editing any documentation, read \`${memoryDir}/ROUTER.md\`
   and load only the files it routes you to for your task.
 - After meaningful documentation work, follow the GROW step at the bottom of
-  the router, then run \`docmex check\` and fix what it reports.
-- Record editorial decisions and discovered gaps with \`docmex log\`.
+  the router, then run \`docarg check\` and fix what it reports.
+- Record editorial decisions and discovered gaps with \`docarg log\`.
 ${ANCHOR_END}`;
 }
 
@@ -36,15 +36,15 @@ Read this first. Load only what the task needs — do not read every file here.
 | Document a code or API change | [MAP.md](../${memoryDir}/coverage/MAP.md), then the mapped doc |
 | Write for a specific reader | [audiences.md](context/audiences.md) |
 | Repeatable doc task (release notes, new endpoint, …) | [INDEX.md](playbooks/INDEX.md) |
-| Find what is undocumented | run \`docmex check\`, see the coverage section |
+| Find what is undocumented | run \`docarg check\`, see the coverage section |
 
 ## GROW — after meaningful documentation work
 
-1. **Map** — update \`coverage/MAP.md\` if doc↔code coverage changed (\`docmex map <doc> <glob>\`).
+1. **Map** — update \`coverage/MAP.md\` if doc↔code coverage changed (\`docarg map <doc> <glob>\`).
 2. **Inventory** — update \`context/inventory.md\` if docs were added, moved, or deleted.
 3. **Capture** — if you performed a repeatable task, add a playbook and list it in \`playbooks/INDEX.md\`.
-4. **Log** — record editorial decisions or gaps: \`docmex log --type ruling "..."\`.
-5. **Verify** — run \`docmex check\` and fix what it reports.
+4. **Log** — record editorial decisions or gaps: \`docarg log --type ruling "..."\`.
+5. **Verify** — run \`docarg check\` and fix what it reports.
 `,
 
     [`${memoryDir}/context/inventory.md`]: `---
@@ -60,7 +60,7 @@ missing from here.
 |-----|---------|----------|--------|
 
 > TODO(agent): populate this table by walking the docs globs in
-> \`.docmex/config.json\`. One row per doc. Status is one of:
+> \`.docarg/config.json\`. One row per doc. Status is one of:
 > current, needs-review, stale, draft.
 `,
 
@@ -171,7 +171,7 @@ type: coverage
 
 Which docs cover which parts of the codebase. This drives the \`staleness\`
 checker (code changed but its doc did not) and the \`coverage\` checker
-(code with no doc at all). Add rows with \`docmex map <doc> <code-glob>\`.
+(code with no doc at all). Add rows with \`docarg map <doc> <code-glob>\`.
 
 "Covers" is one or more comma-separated globs over source paths.
 
@@ -205,10 +205,10 @@ export function writeScaffold(root, config) {
   };
 
   write(
-    path.join(DOCMEX_DIR, 'config.json'),
+    path.join(DOCARG_DIR, 'config.json'),
     JSON.stringify(config, null, 2) + '\n'
   );
-  write(path.join(DOCMEX_DIR, 'events', 'log.jsonl'), '');
+  write(path.join(DOCARG_DIR, 'events', 'log.jsonl'), '');
 
   for (const [rel, content] of Object.entries(templates(config.memoryDir))) {
     write(rel, content);

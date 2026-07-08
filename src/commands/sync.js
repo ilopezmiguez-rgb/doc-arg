@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildContext } from '../context.js';
 import { checkers, runCheckers } from '../checkers/index.js';
-import { DOCMEX_DIR } from '../config.js';
+import { DOCARG_DIR } from '../config.js';
 import { ensureDir } from '../util/fsx.js';
 import { bold, dim, green } from '../util/term.js';
 
@@ -17,7 +17,7 @@ const FIX_HINTS = {
   glossary: 'Replace the flagged variant with the canonical term, or update the glossary if the ruling changed.',
   'todo-marker': 'Resolve the marker: write the missing content, or delete the marker if it no longer applies.',
   router: 'Add the memory file to a routing row in ROUTER.md, or delete the file if it is no longer needed.',
-  'tool-config': 'Run `docmex setup --force` to append the anchor block to the agent config file.',
+  'tool-config': 'Run `docarg setup --force` to append the anchor block to the agent config file.',
 };
 
 export function sync(root, flags) {
@@ -29,19 +29,19 @@ export function sync(root, flags) {
     return 0;
   }
 
-  const planPath = path.join(DOCMEX_DIR, 'SYNC.md');
+  const planPath = path.join(DOCARG_DIR, 'SYNC.md');
   const plan = renderPlan(result);
-  ensureDir(path.join(root, DOCMEX_DIR));
+  ensureDir(path.join(root, DOCARG_DIR));
   fs.writeFileSync(path.join(root, planPath), plan);
 
-  console.log(bold('docmex sync') + dim(`  ·  score ${result.score}/100`));
+  console.log(bold('docarg sync') + dim(`  ·  score ${result.score}/100`));
   console.log();
   console.log(`  ${result.issues.length} issue(s) found. Fix plan written to ${bold(planPath)}.`);
   console.log();
   console.log('  Hand it to your agent:');
   console.log(dim(`    "Work through ${planPath} top to bottom. Fix each item in the`));
   console.log(dim('     underlying docs or memory files, check it off, then run'));
-  console.log(dim('     `docmex check` and repeat until the score stops improving."'));
+  console.log(dim('     `docarg check` and repeat until the score stops improving."'));
   return 1;
 }
 
@@ -52,8 +52,8 @@ function renderPlan(result) {
     byChecker.get(issue.checker).push(issue);
   }
 
-  let out = `# docmex sync plan\n\nScore before: ${result.score}/100 — ${result.issues.length} issue(s).\n`;
-  out += `Work top to bottom (errors first). Check items off as you fix them,\nthen run \`docmex check\`.\n`;
+  let out = `# docarg sync plan\n\nScore before: ${result.score}/100 — ${result.issues.length} issue(s).\n`;
+  out += `Work top to bottom (errors first). Check items off as you fix them,\nthen run \`docarg check\`.\n`;
 
   const order = ['error', 'warning', 'info'];
   const sorted = [...byChecker.entries()].sort(

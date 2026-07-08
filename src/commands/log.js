@@ -1,19 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { DOCMEX_DIR } from '../config.js';
+import { DOCARG_DIR } from '../config.js';
 import { ensureDir } from '../util/fsx.js';
 import { dim, green } from '../util/term.js';
 
 export const EVENT_TYPES = ['note', 'decision', 'ruling', 'gap', 'todo'];
 
 export function eventLogPath(root) {
-  return path.join(root, DOCMEX_DIR, 'events', 'log.jsonl');
+  return path.join(root, DOCARG_DIR, 'events', 'log.jsonl');
 }
 
 export function log(root, args, flags) {
   const message = args.join(' ').trim();
   if (!message) {
-    console.error('usage: docmex log [--type note|decision|ruling|gap|todo] "<message>"');
+    console.error('usage: docarg log [--type note|decision|ruling|gap|todo] "<message>"');
     return 1;
   }
   const type = flags.type ?? 'note';
